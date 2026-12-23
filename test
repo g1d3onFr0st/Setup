@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+if [ -d "$HOME/.ssh" ]; then
+    echo "Personal-Dotfiles found!"
+    exit 1
+else
+    echo "Folder does not exist. Please create it."
+fi
