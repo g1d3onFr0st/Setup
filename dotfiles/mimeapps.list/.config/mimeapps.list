@@ -1,5 +1,6 @@
 [Added Associations]
 application/json=dev.zed.Zed.desktop;
+application/vnd.openxmlformats-officedocument.presentationml.presentation=onlyoffice-desktopeditors.desktop;
 application/x-docbook+xml=code.desktop;
 application/x-extension-htm=org.mozilla.firefox.desktop;firefox-devedition.desktop;
 application/x-extension-html=org.mozilla.firefox.desktop;firefox-devedition.desktop;
@@ -17,6 +18,7 @@ x-scheme-handler/https=firefox-devedition.desktop;org.mozilla.firefox.desktop;ze
 
 [Default Applications]
 application/json=dev.zed.Zed.desktop;
+application/vnd.openxmlformats-officedocument.presentationml.presentation=onlyoffice-desktopeditors.desktop;
 application/x-docbook+xml=code.desktop;
 application/x-extension-htm=firefox-devedition.desktop
 application/x-extension-html=firefox-devedition.desktop

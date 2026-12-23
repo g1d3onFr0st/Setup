@@ -23,60 +23,61 @@ case "$DETECTED_OS" in
 fedora)
 
     echo "Fedora Linux detected , initiating setup ... "
-    
+
+    if command -v dnf >/dev/null 2>&1; then echo "found"; else echo "dnf command not found"; fi
+    if command -v sudo >/dev/null 2>&1; then echo "found"; else echo "sudo command not found"; fi
+    if command -v echo >/dev/null 2>&1; then echo "found"; else echo "echo command not found"; fi
+    if command -v systemctl >/dev/null 2>&1; then echo "found"; else echo "systemctl command not found"; fi
+
     sudo dnf install -y git gh nix nix-daemon
     sudo systemctl enable --now nix-daemon
 
     nix profile install nixpkgs\#stow
-    ~/.nix-profile/bin/stow -t ~ -d ~/Personal-Dotfiles --adopt $(ls ~/Personal-Dotfiles)
-    
-    gh auth login
-    eval "$(ssh-agent -s)"
-    ssh-add ~/.ssh/id_ed25519
-    ssh -T git@github.com
+    if [ -d "$HOME/Personal-Dotfiles" ]; then
+        echo "~/Personal-Dotfiles found!"
+        "$HOME/.nix-profile/bin/stow" -t "$HOME" -d "$HOME/Personal-Dotfiles" --adopt $(ls "$HOME/Personal-Dotfiles")
+    fi
+
     git clone https://github.com/g1d3onFr0st/Setup.git
-
-    ~/.nix-profile/bin/stow -t ~ -d ~/Setup/dotfiles --adopt $(ls ~/Setup/dotfiles)
-    sudo "$HOME/.nix-profile/bin/stow" -t / -d ~/Setup/system-dotfiles --no-folding --adopt $(ls ~/Setup/system-dotfiles)
-
-   touch ~/Setup/setup-status.txt
-   
-   touch ~/Setup/dotfiles/environment.d/.config/environment.d/desktop.conf
-   if [[ "$1" == "--usb" ]]; then
-       echo "export DESKTOP=0" >> ~/Setup/dotfiles/environment.d/.config/environment.d/desktop.conf
-   else
-       echo "export DESKTOP=1" >> ~/Setup/dotfiles/environment.d/.config/environment.d/desktop.conf
-   fi
-
-   sudo dnf install -y zsh
-   nix profile add nixpkgs\#{zsh-autosuggestions,zsh-syntax-highlighting,zsh-history-substring-search,fzf,oh-my-posh,zoxide,eza}
-   sudo chsh -s "$(command -v zsh)" "$USER"
-   echo "shell.sh : DONE" >> ~/Setup/setup-status.txt
-
-   echo "running cleanup"
-   sudo dnf update -y && sudo dnf upgrade -y
-   sudo dnf autoremove -y      
-   sudo echo ""
-   echo "setup is done , rebooting in "
-   echo "3"
-   sleep 1
-   echo "2"
-   sleep 1
-   echo "1"
-   sleep 1
-   echo "final.sh : DONE" >> ~/Setup/setup-status.txt
-   sudo systemctl reboot
+    "$HOME/Setup/scripts/fedora/5-gh-cli.sh"
 
 
+    "$HOME/.nix-profile/bin/stow" -t "$HOME" -d "$HOME/Setup/dotfiles" --adopt $(ls "$HOME/Setup/dotfiles")
+    sudo "$HOME/.nix-profile/bin/stow" -t / -d "$HOME/Setup/system-dotfiles/fedora" --no-folding --adopt $(ls "$HOME/Setup/system-dotfiles/fedora")
 
+    touch ~/Setup/setup-status.txt
 
+    touch ~/Setup/dotfiles/environment.d/.config/environment.d/desktop.conf
 
+    if [[ "$1" == "--usb" ]]; then
+        echo "export DESKTOP=0" >>~/Setup/dotfiles/environment.d/.config/environment.d/desktop.conf
+    else
+        echo "export DESKTOP=1" >>~/Setup/dotfiles/environment.d/.config/environment.d/desktop.conf
+    fi
 
+    sudo dnf install -y zsh
+    nix profile add nixpkgs\#{zsh-autosuggestions,zsh-syntax-highlighting,zsh-history-substring-search,fzf,oh-my-posh,zoxide,eza}
+    sudo chsh -s "$(command -v zsh)" "$USER"
+    echo "shell.sh : DONE" >>~/Setup/setup-status.txt
+
+    echo "running cleanup"
+    sudo dnf update -y && sudo dnf upgrade -y
+    sudo dnf autoremove -y
+    sudo echo ""
+    echo "setup is done , rebooting in "
+    echo "3"
+    sleep 1
+    echo "2"
+    sleep 1
+    echo "1"
+    sleep 1
+    echo "final.sh : DONE" >>~/Setup/setup-status.txt
+    sudo systemctl reboot
 
     ;;
 arch)
 
-;;
+    ;;
 
 *)
 

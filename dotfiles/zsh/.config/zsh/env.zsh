@@ -8,7 +8,7 @@ path=(
      "/bin"
      "$HOME/.bun/bin/"
      "$HOME/.cargo/bin/"
-
+     "$HOME/go/bin/"
      $path
 )
 export PATH

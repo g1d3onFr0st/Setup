@@ -2,7 +2,6 @@
   "todo-tree.ripgrep.ripgrep": "/home/g1d3onFr0st/.nix-profile/bin/rg",
   "workbench.sideBar.location": "right",
   "workbench.activityBar.location": "top",
-  "editor.formatOnSave": true,
   "files.autoSave": "onFocusChange",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "explorer.confirmDragAndDrop": false,
@@ -69,6 +68,8 @@
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://schemastore.azurewebsites.net/": true,
+    "https://solid-ui.com": true,
+    "https://spec.openapis.org/": true,
     "https://ui.shadcn.com": true,
     "https://www.schemastore.org/": true
   },
@@ -132,7 +133,6 @@
   "path-intellisense.autoSlashAfterDirectory": true,
   "path-intellisense.autoTriggerNextSuggestion": true,
   "path-intellisense.showHiddenFiles": true,
-  "firefox.executable": "/home/g1d3onFr0st/.nix-profile/bin/firefox-devedition",
   "workbench.iconTheme": "catppuccin-latte",
   "supermaven.enable": {
     "*": true
@@ -141,5 +141,7 @@
   "js/ts.experimental.useTsgo": true,
   "prettier.trailingComma": "none",
   "supermaven.allowGitignore": true,
-  "svelte.enable-ts-plugin": true
+  "svelte.enable-ts-plugin": true,
+  "editor.formatOnSave": true,
+  "prettier.configPath": "prettier.config.js"
 }
